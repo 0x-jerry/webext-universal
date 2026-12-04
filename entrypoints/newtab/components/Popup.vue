@@ -2,6 +2,7 @@
 import {
   autoUpdate,
   flip,
+  shift,
   type Placement,
   useFloating,
 } from '@floating-ui/vue'
@@ -24,7 +25,7 @@ const isVisible = computed(() => isHoverReference.value || isHoverContent.value)
 
 const { floatingStyles } = useFloating(referenceEl, floatingEl, {
   placement: computed(() => props.placement),
-  middleware: [flip()],
+  middleware: [flip(), shift()],
   whileElementsMounted: autoUpdate,
 })
 
