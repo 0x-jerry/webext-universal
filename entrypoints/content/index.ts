@@ -1,7 +1,3 @@
-import {
-  initializeMainWordServicesClient,
-  registerContentServices,
-} from '@/services/content'
 import App from './App.vue'
 
 export default defineContentScript({
@@ -9,10 +5,6 @@ export default defineContentScript({
   runAt: 'document_end',
   cssInjectionMode: 'ui',
   async main(ctx) {
-    registerContentServices()
-    const injectResult = await injectScript('/content-main.js')
-    initializeMainWordServicesClient(injectResult.script)
-
     const ui = await createShadowRootUi(ctx, {
       name: 'user-gesture',
       position: 'inline',
