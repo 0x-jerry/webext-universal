@@ -1,18 +1,17 @@
 import { writeFile } from 'node:fs/promises'
+import pkg from '../package.json'
 
 // https://developer.chrome.com/apps/autoupdate#update_manifest
 
 const WEBEXT_APPID = 'headdgefhieejkbjanfhcplbbhjggjof'
 
-export async function createUpdateYamlFile(opt: { version: string }) {
-  const updateContent = `
+const updateContent = `
 <?xml version='1.0' encoding='UTF-8'?>
 <gupdate xmlns='http://www.google.com/update2/response' protocol='2.0'>
   <app appid='${WEBEXT_APPID}'>
-    <updatecheck codebase='https://github.com/0x-jerry/webext-universal/releases/latest/download/webext-universal.crx' version='${opt.version}' status='ok' />
+    <updatecheck codebase='https://github.com/0x-jerry/webext-universal/releases/latest/download/webext-universal.crx' version='${pkg.version}' status='ok' />
   </app>
 </gupdate>
     `.trim()
 
-  await writeFile('updates.xml', updateContent)
-}
+await writeFile('updates.xml', updateContent)

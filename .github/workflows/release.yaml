@@ -23,9 +23,13 @@ jobs:
         env:
           WEBEXT_PRIVATE_KEY: ${{ secrets.WEBEXT_PRIVATE_KEY }}
 
+      - name: Generate updates.xml
+        run: bun run ./scripts/createUpdateFile.ts
+
       - name: Release
         id: create-release
         uses: 0x-jerry/workflows/actions/changelog@main
         with:
           files: |
             webext-universal.crx
+            updates.xml
