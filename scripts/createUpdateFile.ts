@@ -14,4 +14,4 @@ const updateContent = `
 </gupdate>
     `.trim()
 
-await writeFile('updates.xml', updateContent)
+await writeFile('docs/updates.xml', updateContent)
