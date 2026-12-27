@@ -35,6 +35,33 @@ Rules are hardcoded in `services/modules/redirect/rules/` (one file per site, e.
 
 The first enabled rule that produces a valid, different HTTP(S) URL wins. Redirect targets are not re-matched in the same navigation.
 
+### Add Vocab context menu
+
+Selecting text and choosing **My Tools → Add Vocab** sends this message to the native messaging host `app.mytools.desktop`:
+
+```json
+{
+  "tool": "vocab",
+  "data": { "action": "add", "word": "<selected text>" }
+}
+```
+
+The desktop app must install a native messaging host manifest, for example:
+
+```json
+{
+  "name": "app.mytools.desktop",
+  "description": "My Tools native host",
+  "path": "C:\\path\\to\\mytools-host.exe",
+  "type": "stdio",
+  "allowed_origins": ["chrome-extension://<extension-id>/"]
+}
+```
+
+The host reads and writes native-endian 32-bit length-prefixed JSON over stdin/stdout and must reply to each request with a JSON message such as `{ "ok": true }`.
+
+On Windows, register the manifest path under `HKCU\Software\Google\Chrome\NativeMessagingHosts\app.mytools.desktop` for Chrome (and the equivalent Edge/Chromium key if needed). For Firefox, use `allowed_extensions` in the manifest and register it under `HKCU\Software\Mozilla\NativeMessagingHosts\app.mytools.desktop`.
+
 ## Install
 
 Download the extension from the [release] page.

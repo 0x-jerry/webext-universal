@@ -20,6 +20,8 @@ export default defineConfig({
     homepage_url: 'https://github.com/0x-jerry/webext-universal',
     update_url: 'https://0x-jerry.github.io/webext-universal/updates.xml',
     permissions: [
+      'contextMenus',
+      'nativeMessaging',
       'tabs',
       'activeTab',
       'sessions',

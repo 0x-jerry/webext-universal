@@ -27,3 +27,4 @@ web-ext.config.ts
 *.crx
 *.pem
 updates.xml
+.agents/*-plan.md
