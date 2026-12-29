@@ -1,5 +1,4 @@
 const NATIVE_HOST = 'app.mytools.desktop'
-const MENU_ID = 'my-tools'
 const ADD_VOCAB_MENU_ID = 'my-tools-add-vocab'
 
 export function buildAddVocabMessage(word: string) {
@@ -47,13 +46,7 @@ async function resetMenus() {
 
 function ensureMenus() {
   createMenu({
-    id: MENU_ID,
-    title: 'My Tools',
-    contexts: ['selection'],
-  })
-  createMenu({
     id: ADD_VOCAB_MENU_ID,
-    parentId: MENU_ID,
     title: 'Add Vocab',
     contexts: ['selection'],
   })
