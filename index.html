@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Universal Extension — mouse gestures, auto URL redirects, and a new tab dashboard for Chromium browsers."
+    />
+    <title>Universal Extension</title>
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <script>
+      ;(() => {
+        const saved = localStorage.getItem('theme')
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved
+        }
+      })()
+    </script>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./">
+        <img src="./logo.svg" alt="" width="28" height="28" />
+        <span>Universal Extension</span>
+      </a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#gestures">Gestures</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/0x-jerry/webext-universal">GitHub</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme">
+        <svg
+          class="icon-moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+        </svg>
+        <svg
+          class="icon-sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+          />
+        </svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Chromium · Manifest V3</span>
+          <h1>Mouse gestures,<br />at your fingertips.</h1>
+          <p>
+            Hold the right mouse button, draw a gesture, and move through your browser without
+            leaving the keyboard. Plus smart URL redirects and a cleaner new tab.
+          </p>
+          <div class="actions">
+            <a
+              class="button primary"
+              href="https://github.com/0x-jerry/webext-universal/releases/latest/download/webext-universal.crx"
+            >
+              Download .crx
+            </a>
+            <a class="button secondary" href="https://github.com/0x-jerry/webext-universal">
+              View on GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="glow"></div>
+          <div class="browser-window">
+            <div class="browser-bar">
+              <span></span><span></span><span></span>
+              <div class="address">chrome://new-tab</div>
+            </div>
+            <div class="browser-body">
+              <img src="./logo.svg" alt="" width="96" height="96" />
+              <div class="gesture-trail">
+                <span class="trail-dot"></span>
+                <span class="trail-down"></span>
+                <span class="trail-right"></span>
+                <span class="trail-arrow">→</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="section-heading">
+          <span class="eyebrow">Features</span>
+          <h2>Small extension. Big shortcuts.</h2>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">↘</div>
+            <h3>Mouse gestures</h3>
+            <p>
+              Perform common browser actions with right-button drag gestures. Smooth, fast, and
+              works on every page.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-icon">⇄</div>
+            <h3>Auto URL redirects</h3>
+            <p>
+              Rewrite links automatically using code-configured rules for the sites you visit
+              every day.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-icon">⊞</div>
+            <h3>New tab dashboard</h3>
+            <p>
+              Bookmarks, top sites, recently closed tabs, history, and search in one clean new
+              tab page.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="gestures" class="section">
+        <div class="section-heading">
+          <span class="eyebrow">Gesture reference</span>
+          <h2>Hold right-click and draw.</h2>
+        </div>
+        <div class="gesture-grid">
+          <div class="gesture"><kbd>↓</kbd><kbd>→</kbd><span>Close current tab</span></div>
+          <div class="gesture"><kbd>←</kbd><kbd>↑</kbd><span>Restore closed tab</span></div>
+          <div class="gesture"><kbd>→</kbd><kbd>↑</kbd><span>Scroll to top</span></div>
+          <div class="gesture"><kbd>→</kbd><kbd>↓</kbd><span>Scroll to bottom</span></div>
+          <div class="gesture"><kbd>↑</kbd><span>Scroll up</span></div>
+          <div class="gesture"><kbd>↓</kbd><span>Scroll down</span></div>
+          <div class="gesture"><kbd>→</kbd><span>History forward</span></div>
+          <div class="gesture"><kbd>←</kbd><span>History back</span></div>
+        </div>
+      </section>
+
+      <section id="install" class="section install">
+        <div class="install-panel">
+          <div>
+            <span class="eyebrow">Install</span>
+            <h2>Get the latest build.</h2>
+            <p>Download the packaged extension from GitHub Releases and install it in Chromium.</p>
+          </div>
+          <div class="install-actions">
+            <a
+              class="button primary"
+              href="https://github.com/0x-jerry/webext-universal/releases/latest/download/webext-universal.crx"
+            >
+              Download webext-universal.crx
+            </a>
+            <a class="text-link" href="./updates.xml">View update manifest</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Universal Extension</span>
+      <div class="footer-links">
+        <a href="https://github.com/0x-jerry/webext-universal">GitHub</a>
+        <a href="https://github.com/0x-jerry/webext-universal/releases">Releases</a>
+        <a href="./updates.xml">updates.xml</a>
+      </div>
+    </footer>
+
+    <script>
+      ;(() => {
+        const root = document.documentElement
+        const toggle = document.getElementById('theme-toggle')
+        const media = matchMedia('(prefers-color-scheme: dark)')
+
+        const currentTheme = () =>
+          root.dataset.theme || (media.matches ? 'dark' : 'light')
+
+        const updateToggle = () => {
+          const isDark = currentTheme() === 'dark'
+          toggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme')
+          toggle.title = isDark ? 'Switch to light theme' : 'Switch to dark theme'
+        }
+
+        toggle.addEventListener('click', () => {
+          const next = currentTheme() === 'dark' ? 'light' : 'dark'
+          root.dataset.theme = next
+          localStorage.setItem('theme', next)
+          updateToggle()
+        })
+
+        media.addEventListener('change', updateToggle)
+        updateToggle()
+      })()
+    </script>
+  </body>
+</html>
