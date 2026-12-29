@@ -13,7 +13,7 @@ export function registerMyToolsContextMenu() {
     void resetMenus()
   })
 
-  ensureMenus()
+  void resetMenus()
 
   browser.contextMenus.onClicked.addListener((info) => {
     if (info.menuItemId !== ADD_VOCAB_MENU_ID) {
