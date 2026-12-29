@@ -10,10 +10,8 @@ export function buildAddVocabMessage(word: string) {
 
 export function registerMyToolsContextMenu() {
   browser.runtime.onInstalled.addListener(() => {
-    void resetMenus()
+    resetMenus()
   })
-
-  void resetMenus()
 
   browser.contextMenus.onClicked.addListener((info) => {
     if (info.menuItemId !== ADD_VOCAB_MENU_ID) {
